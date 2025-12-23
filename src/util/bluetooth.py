@@ -1,15 +1,12 @@
 import bluetooth
 import util.log as log
 
-def check_bluetooth_device(address):
+SCAN_DURATION_SECONDS = 15 # スキャン時間（秒）
+
+def scan_bluetooth_devices():
     try:
-        services = bluetooth.find_service(address=address)
-        if services:
-            #print(f"{address} has been found.")
-            return 1
-        else:
-            #print(f"{address} has not been found.")
-            return 0
+        devices = bluetooth.discover_devices(duration=SCAN_DURATION_SECONDS, lookup_names=False)
+        return set(devices)
     except Exception as e:
         log.write_error_log(e)
-        return -1
+        return None

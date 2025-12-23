@@ -21,6 +21,7 @@ def update():
         
         # bluetooth 疎通確認
         all_members = sq.get_all_members_info()
+        found_devices = bt.scan_bluetooth_devices()
         for member in all_members:
             target_addr = member["macaddr"]
             target_notionid = member["notionid"]
@@ -29,7 +30,10 @@ def update():
             target_notion_status = target_notion_info["status"]
             target_total_minutes = target_notion_info["total"]
             
-            target_ping_status = bt.check_bluetooth_device(target_addr)
+            if found_devices is None:
+                target_ping_status = -1
+            else:
+                target_ping_status = 1 if target_addr in found_devices else 0
             
             # Notionの更新
             if target_ping_status == 1: # 疎通成功したら
